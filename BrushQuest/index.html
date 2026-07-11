@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BrushQuest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============ HOME ============ -->
+<section id="screen-home" class="screen">
+  <header class="topbar">
+    <div class="logo">Brush<span>Quest</span></div>
+    <div class="coin-pill"><canvas class="coin-icon" width="12" height="12"></canvas><span id="home-coins">0</span></div>
+  </header>
+
+  <div class="home-hero">
+    <div class="streak-badge" id="home-streak-badge">
+      <div class="flame">🔥</div>
+      <div class="streak-num" id="home-streak">0</div>
+      <div class="streak-label">day streak</div>
+      <div class="freeze-count" id="home-freezes" title="Streak freezes">❄️ 0</div>
+    </div>
+    <canvas id="home-character" width="256" height="256"></canvas>
+    <div class="speech-bubble" id="home-speech">Let's brush!</div>
+  </div>
+
+  <div class="today-panel">
+    <div class="today-title">TODAY</div>
+    <div class="today-sessions" id="home-today-sessions">
+      <div class="session-dot" data-n="1">🌅</div>
+      <div class="session-dot" data-n="2">🌙</div>
+    </div>
+  </div>
+
+  <button id="btn-brush-now" class="big-btn">🪥 BRUSH NOW!</button>
+
+  <div class="challenges-panel">
+    <div class="panel-title">DAILY CHALLENGES</div>
+    <div id="home-challenges"></div>
+  </div>
+
+  <div class="challenges-panel">
+    <div class="panel-title">CHORE QUESTS <span class="chores-left" id="chores-left"></span></div>
+    <div id="home-chores"></div>
+  </div>
+
+  <nav class="navbar">
+    <button class="nav-btn active" data-screen="home">🏠<span>Home</span></button>
+    <button class="nav-btn" data-screen="shop">🛒<span>Shop</span></button>
+    <button class="nav-btn" data-screen="house">🛋️<span>House</span></button>
+    <button class="nav-btn" data-screen="closet">👕<span>Closet</span></button>
+  </nav>
+</section>
+
+<!-- ============ SESSION ============ -->
+<section id="screen-session" class="screen">
+  <div id="session-setup" class="session-setup">
+    <h2>Get Ready!</h2>
+    <div class="setup-status" id="setup-status">Waking up the camera...</div>
+    <div class="setup-buttons hidden" id="setup-fallback">
+      <p>No camera? No problem.</p>
+      <button id="btn-honor-mode" class="big-btn small">⏱️ Honor Timer<br><small>(half coins)</small></button>
+      <button id="btn-retry-camera" class="ghost-btn">Retry camera</button>
+    </div>
+    <button id="btn-cancel-setup" class="ghost-btn">← Back</button>
+  </div>
+
+  <div id="session-live" class="session-live hidden">
+    <div class="session-top">
+      <div class="zone-banner" id="zone-banner">UPPER LEFT</div>
+      <div class="session-timer" id="session-timer">2:00</div>
+    </div>
+
+    <div class="session-mid">
+      <div class="mouth-wrap">
+        <canvas id="mouth-diagram" width="200" height="150"></canvas>
+        <div class="zone-timer" id="zone-timer">30</div>
+      </div>
+      <div class="cam-wrap" id="cam-wrap">
+        <video id="cam-video" autoplay playsinline muted></video>
+        <canvas id="cam-overlay"></canvas>
+        <div class="cam-status" id="cam-status">👀 watching...</div>
+      </div>
+    </div>
+
+    <div class="combo-wrap">
+      <div class="combo-label">COMBO <span id="combo-mult">x1</span></div>
+      <div class="combo-bar"><div class="combo-fill" id="combo-fill"></div></div>
+    </div>
+
+    <div class="session-coins">💰 <span id="session-coins">0</span></div>
+
+    <div class="pause-overlay hidden" id="pause-overlay">
+      <div class="pause-text" id="pause-text">⏸️ KEEP BRUSHING!</div>
+    </div>
+
+    <div class="countdown-overlay hidden" id="countdown-overlay">
+      <div class="countdown-num" id="countdown-num">3</div>
+    </div>
+
+    <button id="btn-quit-session" class="ghost-btn quit-btn">✕ quit</button>
+  </div>
+</section>
+
+<!-- ============ RESULTS ============ -->
+<section id="screen-results" class="screen">
+  <canvas id="confetti-canvas"></canvas>
+  <div class="results-card">
+    <h2 id="results-title">GREAT BRUSHING!</h2>
+    <canvas id="results-character" width="192" height="192"></canvas>
+    <div class="results-rows" id="results-rows"></div>
+    <div class="results-total">+<span id="results-total">0</span> 🪙</div>
+    <div id="results-streak-note" class="results-streak"></div>
+    <button id="btn-results-done" class="big-btn">COLLECT!</button>
+  </div>
+</section>
+
+<!-- ============ SHOP ============ -->
+<section id="screen-shop" class="screen">
+  <header class="topbar">
+    <div class="logo small">🛒 Shop</div>
+    <div class="coin-pill"><canvas class="coin-icon" width="12" height="12"></canvas><span id="shop-coins">0</span></div>
+  </header>
+  <div class="shop-tabs" id="shop-tabs">
+    <button class="tab-btn active" data-tab="characters">Pals</button>
+    <button class="tab-btn" data-tab="outfits">Outfits</button>
+    <button class="tab-btn" data-tab="furniture">Furniture</button>
+    <button class="tab-btn" data-tab="house">House</button>
+    <button class="tab-btn" data-tab="items">Items</button>
+  </div>
+  <div class="shop-grid" id="shop-grid"></div>
+  <nav class="navbar">
+    <button class="nav-btn" data-screen="home">🏠<span>Home</span></button>
+    <button class="nav-btn active" data-screen="shop">🛒<span>Shop</span></button>
+    <button class="nav-btn" data-screen="house">🛋️<span>House</span></button>
+    <button class="nav-btn" data-screen="closet">👕<span>Closet</span></button>
+  </nav>
+</section>
+
+<!-- ============ HOUSE ============ -->
+<section id="screen-house" class="screen">
+  <header class="topbar">
+    <div class="logo small" id="house-title">🛋️ Starter Room</div>
+    <div class="coin-pill"><canvas class="coin-icon" width="12" height="12"></canvas><span id="house-coins">0</span></div>
+  </header>
+  <div class="house-viewport" id="house-viewport">
+    <div class="house-room" id="house-room"></div>
+  </div>
+  <div class="house-hint" id="house-hint">Drag furniture from the shelf below into your room! Drag placed stuff to move it, or back to the shelf to store it.</div>
+  <div class="furniture-shelf" id="furniture-shelf"></div>
+  <nav class="navbar">
+    <button class="nav-btn" data-screen="home">🏠<span>Home</span></button>
+    <button class="nav-btn" data-screen="shop">🛒<span>Shop</span></button>
+    <button class="nav-btn active" data-screen="house">🛋️<span>House</span></button>
+    <button class="nav-btn" data-screen="closet">👕<span>Closet</span></button>
+  </nav>
+</section>
+
+<!-- ============ CLOSET ============ -->
+<section id="screen-closet" class="screen">
+  <header class="topbar">
+    <div class="logo small">👕 Closet</div>
+    <div class="coin-pill"><canvas class="coin-icon" width="12" height="12"></canvas><span id="closet-coins">0</span></div>
+  </header>
+  <div class="closet-preview">
+    <canvas id="closet-character" width="224" height="224"></canvas>
+    <div class="closet-name" id="closet-name">Timmy</div>
+  </div>
+  <div class="panel-title closet-sub">YOUR PALS</div>
+  <div class="closet-row" id="closet-characters"></div>
+  <div id="closet-slots"></div>
+  <nav class="navbar">
+    <button class="nav-btn" data-screen="home">🏠<span>Home</span></button>
+    <button class="nav-btn" data-screen="shop">🛒<span>Shop</span></button>
+    <button class="nav-btn" data-screen="house">🛋️<span>House</span></button>
+    <button class="nav-btn active" data-screen="closet">👕<span>Closet</span></button>
+  </nav>
+</section>
+
+<div id="toast" class="toast hidden"></div>
+<div id="coin-burst-layer"></div>
+
+<script src="js/audio.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/sprites.js"></script>
+<script src="js/data.js"></script>
+<script src="js/state.js"></script>
+<script src="js/detection.js"></script>
+<script src="js/session.js"></script>
+<script src="js/home.js"></script>
+<script src="js/shop.js"></script>
+<script src="js/house.js"></script>
+<script src="js/closet.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
